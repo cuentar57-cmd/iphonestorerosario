@@ -74,3 +74,55 @@
     animation: none;
   }
 }
+
+/* Luces navideñas debajo de la barra principal */
+body > nav::before,
+body > nav::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+body > nav::before {
+  top: 100%;
+  height: 12px;
+  background-image:
+    radial-gradient(circle at 24% 38%, #fff5da 0 1px, #d29d52 1.5px 2px, #d29d5240 3px, transparent 6px),
+    radial-gradient(circle at 53% 66%, #f0dfff 0 1px, #9a61ee 1.5px 2px, #9a61ee45 3px, transparent 6px),
+    radial-gradient(circle at 82% 38%, #ffe1e3 0 1px, #d95472 1.5px 2px, #d9547240 3px, transparent 6px);
+  background-size: 120px 12px;
+  opacity: .85;
+  animation: holiday-nav-lights 5s ease-in-out infinite alternate;
+}
+
+body > nav::after {
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(95deg, transparent 36%, #b591fb 47%, #ffe3ae 50%, #b591fb 53%, transparent 64%) no-repeat;
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  animation: holiday-nav-shimmer 8s ease-in-out infinite;
+}
+
+@keyframes holiday-nav-lights {
+  from { opacity: .64; }
+  to { opacity: 1; }
+}
+
+@keyframes holiday-nav-shimmer {
+  0% { background-position: 100% 0; opacity: 0; }
+  16%, 58% { opacity: 1; }
+  74%, 100% { background-position: 0 0; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > nav::before,
+  body > nav::after {
+    animation: none;
+  }
+
+  body > nav::after {
+    background-position: center;
+  }
+}
