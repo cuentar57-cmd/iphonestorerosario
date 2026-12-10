@@ -1,0 +1,76 @@
+.holiday-star {
+  color: #8d4d0c;
+  font-size: 1.05em;
+}
+
+.holiday-ornaments {
+  position: absolute;
+  z-index: 1;
+  top: 68px;
+  right: 5%;
+  display: flex;
+  gap: clamp(16px, 4vw, 52px);
+  pointer-events: none;
+}
+
+.holiday-ornaments span {
+  --ornament-color: #7939c9;
+  --cord-length: 22px;
+  --ornament-size: 14px;
+  position: relative;
+  width: var(--ornament-size);
+  height: var(--ornament-size);
+  margin-top: var(--cord-length);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 27%, #fff9, transparent 48%), var(--ornament-color);
+  box-shadow: 0 4px 12px #4d217c34;
+}
+
+.holiday-ornaments span::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--cord-length));
+  width: 1px;
+  height: var(--cord-length);
+  background: var(--ornament-color);
+  opacity: .50;
+}
+
+.holiday-ornaments span:nth-child(2) {
+  --ornament-color: #b83255;
+  --cord-length: 36px;
+  --ornament-size: 18px;
+}
+
+.holiday-ornaments span:nth-child(3) {
+  --ornament-color: #b17b30;
+  --cord-length: 26px;
+  --ornament-size: 12px;
+}
+
+.holiday-ornaments span:nth-child(4) {
+  --cord-length: 42px;
+}
+
+[data-theme="dark"] .holiday-star {
+  color: #ffd084;
+}
+
+[data-theme="dark"] .holiday-ornaments {
+  filter: brightness(1.3);
+}
+
+@media (max-width: 850px) {
+  .holiday-ornaments {
+    gap: 14px;
+    transform: scale(.65);
+    transform-origin: top right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash-logo {
+    animation: none;
+  }
+}
