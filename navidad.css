@@ -126,3 +126,42 @@ body > nav::after {
     background-position: center;
   }
 }
+
+/* Detalles navideños en las tarjetas del catálogo */
+.prod-card::after {
+  content: '✦';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 5px 9px;
+  text-align: left;
+  color: #9d631e;
+  font-size: 11px;
+  line-height: 1;
+  background: linear-gradient(90deg, transparent, #9d6be980 23%, #d8a553 50%, #9d6be980 77%, transparent)
+    top center / 66% 1px no-repeat;
+  transition: background-size .45s ease, text-shadow .45s ease;
+}
+
+[data-theme="dark"] .prod-card::after {
+  color: #f0c57d;
+}
+
+.prod-card:focus-within::after {
+  background-size: 86% 1px;
+  text-shadow: 0 0 9px #d8a553;
+}
+
+@media (hover: hover) {
+  .prod-card:hover::after {
+    background-size: 86% 1px;
+    text-shadow: 0 0 9px #d8a553;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prod-card::after {
+    transition: none;
+  }
+}
