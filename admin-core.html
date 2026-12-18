@@ -484,6 +484,12 @@ td{padding:12px 14px;font-size:.85rem;vertical-align:middle;}
 
     <div class="page-view" id="view-settings">
       <div class="settings-section">
+        <h3>Estado de la tienda</h3>
+        <p class="desc" id="storePublicationStatus" role="status">Consultando estado…</p>
+        <p class="desc">Cambiá <code>pausada</code> a <code>true</code> para mostrar «Volvemos pronto» o a <code>false</code> para reabrir el catálogo. Guardá el cambio en GitHub. Puede tardar unos minutos en publicarse.</p>
+        <a class="btn-primary" style="display:inline-flex;text-decoration:none" href="https://github.com/cuentar57-cmd/iphonestorerosario/edit/main/estado-tienda.json" target="_blank" rel="noopener noreferrer">Pausar o reactivar en GitHub</a>
+      </div>
+      <div class="settings-section">
         <h3><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Acceso y base de datos</h3>
         <p class="desc">El panel usa Supabase Auth para el acceso y Supabase como base única del catálogo. Los cambios se publican directamente al guardar.</p>
         <div class="settings-form">
@@ -815,7 +821,22 @@ async function doLogout(){
   saveSession(null);
   location.reload();
 }
+async function refreshStorePublicationStatus(){
+  const label = document.getElementById('storePublicationStatus');
+  try{
+    const response = await fetch('estado-tienda.json', {cache:'no-store', signal:AbortSignal.timeout(4500)});
+    if(!response.ok) throw new Error('Estado no disponible');
+    const {pausada} = await response.json();
+    if(typeof pausada !== 'boolean') throw new Error('Estado inválido');
+    label.textContent = pausada ? 'Estado publicado: pausada' : 'Estado publicado: activa';
+  }catch(error){
+    label.textContent = 'No se pudo consultar el estado publicado.';
+  }
+}
+window.addEventListener('focus', refreshStorePublicationStatus);
+
 async function enterApp(){
+  refreshStorePublicationStatus();
   document.getElementById('app').style.display='flex';
   updateStats();
   renderTable();

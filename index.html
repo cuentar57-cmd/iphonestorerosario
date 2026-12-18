@@ -4,6 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iPhone Store Rosario</title>
+<style>html.store-status-pending body{visibility:hidden}</style>
+<script>
+  document.documentElement.classList.add('store-status-pending');
+  async function checkStoreStatus(){
+    try{
+      const response = await fetch('estado-tienda.json', {cache:'no-store', signal:AbortSignal.timeout(4500)});
+      if(!response.ok) throw new Error('Estado no disponible');
+      const {pausada} = await response.json();
+      if(pausada === true){
+        location.replace('pausa.html');
+        return;
+      }
+      if(pausada !== false) throw new Error('Estado inválido');
+      document.documentElement.classList.remove('store-status-pending');
+    }catch(error){
+      location.replace('pausa.html');
+    }
+  }
+  checkStoreStatus();
+</script>
 <link rel="icon" type="image/jpeg" href="logo-navidad.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
