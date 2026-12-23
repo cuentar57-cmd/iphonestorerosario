@@ -24,6 +24,21 @@
     h1 { margin: 14px 0; font-size: clamp(2rem, 7vw, 3.25rem); letter-spacing: -.045em; line-height: 1.05; }
     p { margin: 0; color: #d3dae6; line-height: 1.6; }
   </style>
+  <script>
+    (async function returnToStoreIfActive() {
+      try {
+        const response = await fetch('estado-tienda.json', {
+          cache: 'no-store',
+          signal: AbortSignal.timeout(4500)
+        });
+        if (response.ok && (await response.json()).pausada === false) {
+          location.replace('./');
+        }
+      } catch (error) {
+        // Keep the pause page visible while the store status is unavailable.
+      }
+    })();
+  </script>
 </head>
 <body>
   <main>
